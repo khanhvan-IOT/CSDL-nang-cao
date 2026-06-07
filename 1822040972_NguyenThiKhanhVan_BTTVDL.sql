@@ -1,0 +1,577 @@
+﻿--BÀI TẬP TRUY VẤN DỮ LIỆU - 1822040972-NGUYỄN THỊ KHÁNH VÂN (BÀI TẬP Ở DƯỚI)
+create database QUANLYDA
+go
+use QUANLYDA
+go
+create table NHANVIEN
+(
+            HONV             NVARCHAR(15),
+            TENLOT         NVARCHAR(15),
+            TENNV           NVARCHAR(15),
+            MANV            VARCHAR(9) not null,
+            NGSINH         DATETIME,
+            DCHI               NVARCHAR(30),
+            PHAI               NVARCHAR(3),
+            LUONG          FLOAT,
+            MA_NQL        VARCHAR(9),
+            PHG                INT,
+            primary key (MANV)
+)
+go
+create table PHONGBAN
+(
+            TENPHG         NVARCHAR(15),
+            MAPHG          INT not null,
+            TRPHG            VARCHAR(9),
+            NG_NHANCHUC      DATETIME,
+            primary key (MAPHG)
+)
+go
+create table THANNHAN
+(          
+            MA_NVIEN    VARCHAR(9)NOT NULL,
+            TENTN           NVARCHAR(15) NOT NULL,
+            PHAI               NVARCHAR(3),
+            NGSINH         DATETIME,
+            QUANHE        NVARCHAR(15),
+            primary key (MA_NVIEN, TENTN)
+)
+go
+create table DEAN
+(
+            TENDA           NVARCHAR(15),
+            MADA            INT NOT NULL,
+            DDIEM_DA    NVARCHAR(15),
+            PHONG          INT,
+            primary key (MADA)
+)
+go
+create table DIADIEM_PHG
+(
+            MAPHG          INT not null,
+            DIADIEM        NVARCHAR(30) not null,
+            primary key (MAPHG, DIADIEM)
+)
+go
+create table PHANCONG
+(
+            MA_NVIEN    VARCHAR(9)NOT NULL,
+            MADA            INT NOT NULL,
+            THOIGIAN     DECIMAL(5,1),
+            primary key (MA_NVIEN, MADA)
+)
+go
+ 
+ALTER TABLE NHANVIEN ADD CONSTRAINT FK_NHANVIEN_NHANVIEN FOREIGN KEY (MA_NQL) REFERENCES NHANVIEN (MANV)
+go
+ALTER TABLE NHANVIEN ADD CONSTRAINT FK_NHANVIEN_PHONGBAN FOREIGN KEY (PHG) REFERENCES PHONGBAN (MAPHG)
+go
+ALTER TABLE THANNHAN ADD CONSTRAINT FK_THANNHAN_NHANVIEN FOREIGN KEY (MA_NVIEN) REFERENCES NHANVIEN (MANV)
+go
+ALTER TABLE PHONGBAN ADD CONSTRAINT FK_PHONGBAN_NHANVIEN FOREIGN KEY (TRPHG) REFERENCES NHANVIEN (MANV)
+go
+ALTER TABLE PHANCONG ADD CONSTRAINT FK_PHANCONG_NHANVIEN FOREIGN KEY (MA_NVIEN) REFERENCES NHANVIEN(MANV)
+go
+ALTER TABLE DIADIEM_PHG ADD CONSTRAINT FK_DIADIEM_PHG_PHONGBAN FOREIGN KEY(MAPHG) REFERENCES PHONGBAN(MAPHG)
+go
+ALTER TABLE DEAN ADD CONSTRAINT FK_DEAN_PHONGBAN FOREIGN KEY (PHONG) REFERENCES PHONGBAN (MAPHG)
+go
+ALTER TABLE PHANCONG ADD CONSTRAINT FK_PHANCONG_DEAN FOREIGN KEY (MADA) REFERENCES DEAN (MADA)
+go
+ALTER TABLE NHANVIEN ADD CONSTRAINT NV_PHAI_CHK CHECK (PHAI IN (N'Nam', N'Nu'))
+go
+ALTER TABLE THANNHAN ADD CONSTRAINT TN_PHAI_CHK CHECK (PHAI IN (N'Nam', N'Nu'))
+go
+ 
+insert into PHONGBAN values (N'Nghien Cuu', 5, null, '05/22/1978')
+go
+insert into PHONGBAN values (N'Dieu Hanh', 4, null, '01/01/1985')
+go
+insert into PHONGBAN values (N'Quan Ly',1 , null, '06/19/1971')
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'?inh',N'Ba',N'Tien','009','02/11/1960',N'119 Cong Quynh, Tp HCM',N'Nam',30000,null,5)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Nguyen',N'Thanh',N'Tung','005','08/20/1962',N'222 Nguyen Van Cu, Tp HCM',N'Nam',40000,null,5)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Bui',N'Ngoc',N'Hung','007','03/11/1954',N'332 Nguyen Thai Hoc, Tp HCM',N'Nam',25000,null,4)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Le',N'Quynh',N'Nhu','001','02/01/1967',N'291 Ho Van Hue, Tp HCM',N'Nu',43000,null,4)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Nguyen',N'Manh',N'Hung','004','03/04/1967',N'95 Ba Ria, VUng Tau',N'Nam',38000,null,5)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Tran',N'Thanh',N'T m','003','05/04/1957',N'34 Mai Thu Lu',N'Nam',25000,null,5)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Tran',N'Hung',N'Quang','008','09/01/1967',N'80 Le Hong Phong, Tp HCM',N'Nam',25000,null,4)
+go
+insert into NHANVIEN(HONV,TENLOT,TENNV,MANV,NGSINH,DCHI,PHAI,LUONG,MA_NQL,PHG) VALUES (N'Pham',N'Van',N'Minh','006','01/01/1965',N'45 Trung Vuong, Ha Noi',N'Nu',55000,null,1)
+go 
+update PHONGBAN set TRPHG=N'005' where MAPHG=5
+go
+update PHONGBAN set TRPHG=N'008' where MAPHG=4
+go
+update PHONGBAN set TRPHG=N'006' where MAPHG=1
+go
+ 
+update NHANVIEN set MA_NQL='005' where MANV=N'009'
+go
+update NHANVIEN set MA_NQL='006' where MANV=N'005'
+go
+update NHANVIEN set MA_NQL='001' where MANV=N'007'
+go
+update NHANVIEN set MA_NQL='006' where MANV=N'001'
+go
+update NHANVIEN set MA_NQL='005' where MANV=N'004'
+go
+update NHANVIEN set MA_NQL='005' where MANV=N'003'
+go
+update NHANVIEN set MA_NQL='001' where MANV=N'008'
+go
+insert into DIADIEM_PHG values(1,N'TP HCM')
+go
+insert into DIADIEM_PHG values(4,N'Ha Noi')
+go
+insert into DIADIEM_PHG values(5,N'TAU')
+go
+insert into DIADIEM_PHG values(5,N'NHA TRANG')
+go
+insert into DIADIEM_PHG values(5,N'TP HCM')
+go
+--                                                                                          
+insert into THANNHAN values('005',N'Trinh',N'Nu','04/05/1976',N'Con gai')
+go
+insert into THANNHAN values('005',N'Khang',N'Nam','10/25/1973',N'Con gai')
+go
+insert into THANNHAN values('005',N'Phuong',N'Nu','05/03/1948',N'Vo chong')
+go
+insert into THANNHAN values('001',N'Minh',N'Nam','02/29/1932',N'Vo Chong')
+go
+insert into THANNHAN values('009',N'Tien',N'Nam','01/01/1978',N'Con trai')
+go
+insert into THANNHAN values('009',N'Chau',N'Nu','12/30/1978',N'Con gai')
+go
+insert into THANNHAN values('009',N'Phuong',N'Nu','05/05/1957',N'Vo Chong')
+go
+-- 
+insert into DEAN values (N'San Pham X',1,N'Vung Tau',5)
+go
+insert into DEAN values (N'San Pham Y',2,N'Nha Trang',5)
+go
+insert into DEAN values (N'San Pham Z',3,N'TP HCM',5)
+go
+insert into DEAN values (N'Tin Hoc Hoa',10,N'Ha Noi',4)
+go
+insert into DEAN values (N'Cap quang',20,N'TP HCM',1)
+go
+insert into DEAN values (N'Dao tao',30,N'Ha Noi',4)
+go
+--
+ 
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('009',1,32)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('009',2,8)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('004',3,40)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('003',1,20.0)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('003',2,20.0)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('008',10,35)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('008',30,5)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('001',30,20)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('001',20,15)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('006',20,30)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('005',3,10)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('005',10,10)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('005',20,10)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('007',30,30)
+go
+insert into PHANCONG(MA_NVIEN,MADA,THOIGIAN) values ('007',10,10)
+go
+--BÀI TẬP TRUY VẤN DỮ LIỆU – QUANLYDA--1822040972-NGUYỄN THỊ KHÁNH VÂN--
+--1. Nhân viên làm việc ở phòng số 4--
+SELECT *
+FROM NHANVIEN
+WHERE PHG = 4;
+
+--2. Nhân viên có lương trên 30000--
+SELECT *
+FROM NHANVIEN
+WHERE LUONG > 30000;
+
+--3. Lương > 25000 phòng 4 hoặc lương > 30000 phòng 5--
+SELECT *
+FROM NHANVIEN
+WHERE (LUONG > 25000 AND PHG = 4)
+   OR (LUONG > 30000 AND PHG = 5);
+
+--4. Họ tên nhân viên ở TP HCM--
+SELECT HONV, TENLOT, TENNV
+FROM NHANVIEN
+WHERE DCHI LIKE N'%TP HCM%';
+
+--5. Nhân viên có họ bắt đầu bằng 'N'--
+SELECT HONV, TENLOT, TENNV
+FROM NHANVIEN
+WHERE HONV LIKE N'N%';
+
+--6. Ngày sinh và địa chỉ của Đinh Bá Tiến--
+SELECT NGSINH, DCHI
+FROM NHANVIEN
+WHERE HONV = N'Đinh' AND TENLOT = N'Ba' AND TENNV = N'Tien';
+
+--7. Nhân viên sinh từ 1960–1965--
+SELECT *
+FROM NHANVIEN
+WHERE YEAR(NGSINH) BETWEEN 1960 AND 1965;
+
+--8. Nhân viên và năm sinh--
+SELECT HONV, TENLOT, TENNV, YEAR(NGSINH) AS NamSinh
+FROM NHANVIEN;
+
+--9. Nhân viên và tuổi--
+SELECT HONV, TENLOT, TENNV,
+       YEAR(GETDATE()) - YEAR(NGSINH) AS Tuoi
+FROM NHANVIEN;
+
+--10. Tên phòng ban và địa điểm--
+SELECT PB.TENPHG, DD.DIADIEM
+FROM PHONGBAN PB
+JOIN DIADIEM_PHG DD ON PB.MAPHG = DD.MAPHG;
+
+--11. Trưởng phòng của mỗi phòng ban--
+SELECT PB.TENPHG, NV.HONV, NV.TENLOT, NV.TENNV
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.TRPHG = NV.MANV;
+
+--12. Nhân viên phòng "Nghiên Cứu"--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV, NV.DCHI
+FROM NHANVIEN NV
+JOIN PHONGBAN PB ON NV.PHG = PB.MAPHG
+WHERE PB.TENPHG = N'Nghien Cuu';
+
+--13. Đề án ở Hà Nội + phòng + trưởng phòng--
+SELECT DA.TENDA, PB.TENPHG,
+       NV.HONV, NV.TENLOT, NV.TENNV,
+       PB.NG_NHANCHUC
+FROM DEAN DA
+JOIN PHONGBAN PB ON DA.PHONG = PB.MAPHG
+JOIN NHANVIEN NV ON PB.TRPHG = NV.MANV
+WHERE DA.DDIEM_DA = N'Ha Noi';
+
+--14. Nhân viên nữ và thân nhân--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV, TN.TENTN
+FROM NHANVIEN NV
+JOIN THANNHAN TN ON NV.MANV = TN.MA_NVIEN
+WHERE NV.PHAI = N'Nu';
+
+--15. Nhân viên và quản lý trực tiếp--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV,
+       QL.HONV AS HONV_QL, QL.TENLOT AS TENLOT_QL, QL.TENNV AS TENNV_QL
+FROM NHANVIEN NV
+LEFT JOIN NHANVIEN QL ON NV.MA_NQL = QL.MANV;
+
+--16. Nhân viên + trưởng phòng + quản lý--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV,
+       TP.HONV AS HONV_TP, TP.TENLOT AS TENLOT_TP, TP.TENNV AS TENNV_TP,
+       QL.HONV AS HONV_QL, QL.TENLOT AS TENLOT_QL, QL.TENNV AS TENNV_QL
+FROM NHANVIEN NV
+JOIN PHONGBAN PB ON NV.PHG = PB.MAPHG
+JOIN NHANVIEN TP ON PB.TRPHG = TP.MANV
+LEFT JOIN NHANVIEN QL ON NV.MA_NQL = QL.MANV;
+
+--17. NV phòng 5 tham gia “San Pham X” và do Nguyễn Thanh Tùng quản lý--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV
+FROM NHANVIEN NV
+JOIN PHANCONG PC ON NV.MANV = PC.MA_NVIEN
+JOIN DEAN DA ON PC.MADA = DA.MADA
+JOIN NHANVIEN QL ON NV.MA_NQL = QL.MANV
+WHERE NV.PHG = 5
+  AND DA.TENDA = N'San Pham X'
+  AND QL.HONV = N'Nguyen'
+  AND QL.TENLOT = N'Thanh'
+  AND QL.TENNV = N'Tung';
+
+--18. Đề án Đinh Bá Tiến tham gia--
+SELECT DA.TENDA
+FROM DEAN DA
+JOIN PHANCONG PC ON DA.MADA = PC.MADA
+JOIN NHANVIEN NV ON PC.MA_NVIEN = NV.MANV
+WHERE NV.HONV = N'Đinh' AND NV.TENLOT = N'Ba' AND NV.TENNV = N'Tien';
+
+--19. Số lượng đề án--
+SELECT COUNT(*) AS SoDeAn
+FROM DEAN;
+
+--20. Số đề án phòng Nghiên Cứu--
+SELECT COUNT(*) AS SoDeAn
+FROM DEAN DA
+JOIN PHONGBAN PB ON DA.PHONG = PB.MAPHG
+WHERE PB.TENPHG = N'Nghien Cuu';
+
+--21. Lương trung bình nữ--
+SELECT AVG(LUONG) AS LuongTB
+FROM NHANVIEN
+WHERE PHAI = N'Nu';
+--22. Số thân nhân của nhân viên ‘Đinh Bá Tiến’--
+SELECT COUNT(*) AS SoThanNhan
+FROM THANNHAN TN
+JOIN NHANVIEN NV ON TN.MA_NVIEN = NV.MANV
+WHERE NV.HONV = N'Đinh'
+  AND NV.TENLOT = N'Ba'
+  AND NV.TENNV = N'Tien';
+
+--23. Với mỗi đề án, tổng số giờ làm việc--
+SELECT DA.TENDA, SUM(PC.THOIGIAN) AS TongGio
+FROM DEAN DA
+JOIN PHANCONG PC ON DA.MADA = PC.MADA
+GROUP BY DA.TENDA;
+
+--24. Với mỗi đề án, số nhân viên tham gia--
+SELECT DA.TENDA, COUNT(PC.MA_NVIEN) AS SoNhanVien
+FROM DEAN DA
+JOIN PHANCONG PC ON DA.MADA = PC.MADA
+GROUP BY DA.TENDA;
+
+--25. Với mỗi nhân viên, số thân nhân--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV,
+       COUNT(TN.TENTN) AS SoThanNhan
+FROM NHANVIEN NV
+LEFT JOIN THANNHAN TN ON NV.MANV = TN.MA_NVIEN
+GROUP BY NV.HONV, NV.TENLOT, NV.TENNV;
+--26. Với mỗi nhân viên, số đề án tham gia--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV,
+       COUNT(PC.MADA) AS SoDeAn
+FROM NHANVIEN NV
+LEFT JOIN PHANCONG PC ON NV.MANV = PC.MA_NVIEN
+GROUP BY NV.HONV, NV.TENLOT, NV.TENNV;
+
+--27. Với mỗi nhân viên, số nhân viên quản lý trực tiếp--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV,
+       COUNT(NV2.MANV) AS SoNVQuanLy
+FROM NHANVIEN NV
+LEFT JOIN NHANVIEN NV2 ON NV.MANV = NV2.MA_NQL
+GROUP BY NV.HONV, NV.TENLOT, NV.TENNV;
+
+--28. Với mỗi phòng ban, lương trung bình--
+SELECT PB.TENPHG, AVG(NV.LUONG) AS LuongTB
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.MAPHG = NV.PHG
+GROUP BY PB.TENPHG;
+
+--29. Phòng có lương TB > 30000 + số nhân viên--
+SELECT PB.TENPHG, COUNT(NV.MANV) AS SoNhanVien
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.MAPHG = NV.PHG
+GROUP BY PB.TENPHG
+HAVING AVG(NV.LUONG) > 30000;
+
+--30. Với mỗi phòng ban, số đề án chủ trì--
+SELECT PB.TENPHG, COUNT(DA.MADA) AS SoDeAn
+FROM PHONGBAN PB
+LEFT JOIN DEAN DA ON PB.MAPHG = DA.PHONG
+GROUP BY PB.TENPHG;
+
+--31. Phòng ban + trưởng phòng + số đề án--
+SELECT PB.TENPHG,
+       NV.HONV, NV.TENLOT, NV.TENNV,
+       COUNT(DA.MADA) AS SoDeAn
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.TRPHG = NV.MANV
+LEFT JOIN DEAN DA ON PB.MAPHG = DA.PHONG
+GROUP BY PB.TENPHG, NV.HONV, NV.TENLOT, NV.TENNV;
+
+--32. Phòng có lương TB > 40000 + số đề án--
+SELECT PB.TENPHG, COUNT(DA.MADA) AS SoDeAn
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.MAPHG = NV.PHG
+LEFT JOIN DEAN DA ON PB.MAPHG = DA.PHONG
+GROUP BY PB.TENPHG
+HAVING AVG(NV.LUONG) > 40000;
+
+--33. Số đề án tại từng địa điểm--
+SELECT DDIEM_DA, COUNT(MADA) AS SoDeAn
+FROM DEAN
+GROUP BY DDIEM_DA;
+
+--34. Với mỗi đề án, tổng thời gian--
+SELECT DA.TENDA, SUM(PC.THOIGIAN) AS TongThoiGian
+FROM DEAN DA
+JOIN PHANCONG PC ON DA.MADA = PC.MADA
+GROUP BY DA.TENDA;
+
+--35. Đề án 'Dao tao' có bao nhiêu nhân viên--
+SELECT COUNT(PC.MA_NVIEN) AS SoNhanVien
+FROM DEAN DA
+JOIN PHANCONG PC ON DA.MADA = PC.MADA
+WHERE DA.TENDA = N'Dao tao';
+
+--36. Đề án có NV họ 'Đinh' hoặc trưởng phòng họ 'Đinh'--
+SELECT DISTINCT DA.MADA
+FROM DEAN DA
+LEFT JOIN PHANCONG PC ON DA.MADA = PC.MADA
+LEFT JOIN NHANVIEN NV ON PC.MA_NVIEN = NV.MANV
+LEFT JOIN PHONGBAN PB ON DA.PHONG = PB.MAPHG
+LEFT JOIN NHANVIEN TP ON PB.TRPHG = TP.MANV
+WHERE NV.HONV = N'Đinh'
+   OR TP.HONV = N'Đinh';
+
+--37. Nhân viên có trên 2 thân nhân--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV
+FROM NHANVIEN NV
+JOIN THANNHAN TN ON NV.MANV = TN.MA_NVIEN
+GROUP BY NV.HONV, NV.TENLOT, NV.TENNV
+HAVING COUNT(*) > 2;
+
+--38. Nhân viên không có thân nhân--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV
+FROM NHANVIEN NV
+LEFT JOIN THANNHAN TN ON NV.MANV = TN.MA_NVIEN
+WHERE TN.MA_NVIEN IS NULL;
+
+--39. Trưởng phòng có ít nhất 1 thân nhân--
+SELECT DISTINCT NV.HONV, NV.TENLOT, NV.TENNV
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.TRPHG = NV.MANV
+JOIN THANNHAN TN ON NV.MANV = TN.MA_NVIEN;
+
+--40. Họ trưởng phòng chưa có gia đình--
+SELECT NV.HONV
+FROM PHONGBAN PB
+JOIN NHANVIEN NV ON PB.TRPHG = NV.MANV
+LEFT JOIN THANNHAN TN ON NV.MANV = TN.MA_NVIEN
+WHERE TN.MA_NVIEN IS NULL;
+
+--41. NV lương > lương TB phòng 'Nghiên Cứu'--
+SELECT HONV, TENLOT, TENNV
+FROM NHANVIEN
+WHERE LUONG >
+(
+    SELECT AVG(LUONG)
+    FROM NHANVIEN NV
+    JOIN PHONGBAN PB ON NV.PHG = PB.MAPHG
+    WHERE PB.TENPHG = N'Nghien Cuu'
+);
+
+--42. Phòng đông nhân viên nhất--
+SELECT TOP 1 PB.TENPHG, NV2.HONV, NV2.TENLOT, NV2.TENNV
+FROM PHONGBAN PB
+JOIN NHANVIEN NV1 ON PB.MAPHG = NV1.PHG
+JOIN NHANVIEN NV2 ON PB.TRPHG = NV2.MANV
+GROUP BY PB.TENPHG, NV2.HONV, NV2.TENLOT, NV2.TENNV
+ORDER BY COUNT(NV1.MANV) DESC;
+
+--43. Đề án NV 009 chưa làm--
+SELECT MADA
+FROM DEAN
+WHERE MADA NOT IN
+(
+    SELECT MADA
+    FROM PHANCONG
+    WHERE MA_NVIEN = '009'
+);
+
+--44. NV làm đề án TP HCM nhưng phòng không ở TP HCM--
+SELECT DISTINCT NV.HONV, NV.TENLOT, NV.TENNV, NV.DCHI
+FROM NHANVIEN NV
+JOIN PHANCONG PC ON NV.MANV = PC.MA_NVIEN
+JOIN DEAN DA ON PC.MADA = DA.MADA
+JOIN PHONGBAN PB ON NV.PHG = PB.MAPHG
+LEFT JOIN DIADIEM_PHG DD ON PB.MAPHG = DD.MAPHG
+WHERE DA.DDIEM_DA = N'TP HCM'
+  AND DD.DIADIEM <> N'TP HCM';
+
+--45. NV làm đề án khác thành phố phòng--
+SELECT DISTINCT NV.HONV, NV.TENLOT, NV.TENNV, NV.DCHI
+FROM NHANVIEN NV
+JOIN PHANCONG PC ON NV.MANV = PC.MA_NVIEN
+JOIN DEAN DA ON PC.MADA = DA.MADA
+JOIN PHONGBAN PB ON NV.PHG = PB.MAPHG
+JOIN DIADIEM_PHG DD ON PB.MAPHG = DD.MAPHG
+WHERE DA.DDIEM_DA <> DD.DIADIEM;
+
+--46. NV làm mọi đề án--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV
+FROM NHANVIEN NV
+WHERE NOT EXISTS
+(
+    SELECT *
+    FROM DEAN DA
+    WHERE NOT EXISTS
+    (
+        SELECT *
+        FROM PHANCONG PC
+        WHERE PC.MADA = DA.MADA
+          AND PC.MA_NVIEN = NV.MANV
+    )
+);
+--CÁCH 2--CÂU 46
+SELECT NV.HONV, NV.TENLOT, NV.TENNV, SLDA = COUNT(*)
+ FROM NHANVIEN NV JOIN PHANCONG PC ON NV.MANV = PC.MA_NVIEN
+GROUP BY NV.HONV, NV.TENLOT, NV.TENNV 
+HAVING COUNT(*) = (SELECT COUNT (*) FROM DEAN );
+
+--47. NV làm tất cả đề án phòng 4--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV
+FROM NHANVIEN NV
+WHERE NOT EXISTS
+(
+    SELECT *
+    FROM DEAN DA
+    WHERE DA.PHONG = 4
+      AND NOT EXISTS
+      (
+          SELECT *
+          FROM PHANCONG PC
+          WHERE PC.MADA = DA.MADA
+            AND PC.MA_NVIEN = NV.MANV
+      )
+);
+
+--48. NV làm tất cả đề án của Đinh Bá Tiến--
+SELECT NV.HONV, NV.TENLOT, NV.TENNV
+FROM NHANVIEN NV
+WHERE NOT EXISTS
+(
+    SELECT *
+    FROM PHANCONG PC1
+    WHERE PC1.MA_NVIEN =
+          (SELECT MANV FROM NHANVIEN
+           WHERE HONV = N'Đinh' AND TENLOT = N'Ba' AND TENNV = N'Tien')
+      AND NOT EXISTS
+      (
+          SELECT *
+          FROM PHANCONG PC2
+          WHERE PC2.MADA = PC1.MADA
+            AND PC2.MA_NVIEN = NV.MANV
+      )
+);
+
+--49. Phòng chủ trì tất cả đề án--
+SELECT PB.TENPHG
+FROM PHONGBAN PB
+WHERE NOT EXISTS
+(
+    SELECT *
+    FROM DEAN DA
+    WHERE DA.PHONG <> PB.MAPHG
+);
+
+--50. Phòng chủ trì tất cả đề án ở TP HCM--
+SELECT PB.TENPHG
+FROM PHONGBAN PB
+WHERE NOT EXISTS
+(
+    SELECT *
+    FROM DEAN DA
+    WHERE DA.DDIEM_DA = N'TP HCM'
+      AND DA.PHONG <> PB.MAPHG
+);
